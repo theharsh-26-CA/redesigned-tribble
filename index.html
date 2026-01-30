@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompliSync - Never Miss a Compliance Deadline Again</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0D47A1;
+            --primary-light: #1976D2;
+            --accent: #FF6B35;
+            --accent-light: #FF8C61;
+            --success: #00C853;
+            --warning: #FFC107;
+            --danger: #D32F2F;
+            --text-dark: #1A1A1A;
+            --text-light: #64748B;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8FAFC;
+            --bg-gradient: linear-gradient(135deg, #0D47A1 0%, #1976D2 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--bg-white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo::before {
+            content: "✓";
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background: var(--bg-gradient);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cta-btn {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(13, 71, 161, 0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(13, 71, 161, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #F8FAFC 0%, #E3F2FD 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(13, 71, 161, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--text-dark);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text h1 .highlight {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-text h1 .highlight::after {
+            content: "";
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 107, 53, 0.3);
+            z-index: -1;
+            animation: expandWidth 1s ease 0.5s forwards;
+            transform-origin: left;
+            transform: scaleX(0);
+        }
+
+        @keyframes expandWidth {
+            to { transform: scaleX(1); }
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .btn-primary {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(13, 71, 161, 0.25);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(13, 71, 161, 0.35);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            padding: 16px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 48px;
+            animation: fadeInUp 0.8s ease 0.6s backwards;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Fraunces', serif;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInRight 1s ease;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .dashboard-mockup {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 24px;
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s;
+        }
+
+        .dashboard-mockup:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .mockup-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .mockup-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .mockup-dot:nth-child(1) { background: #FF5F57; }
+        .mockup-dot:nth-child(2) { background: #FEBC2E; }
+        .mockup-dot:nth-child(3) { background: #28C840; }
+
+        .mockup-content {
+            background: #F8FAFC;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 300px;
+        }
+
+        .mockup-item {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .mockup-item-info h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .mockup-item-info p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        .status-completed {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .status-overdue {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: #E3F2FD;
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-light);
+        }
+
+        .pain-points {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .pain-point {
+            background: var(--bg-light);
+            padding: 32px;
+            border-radius: 16px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .pain-point:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+        }
+
+        .pain-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .pain-point h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .pain-point p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #F8FAFC 0%, #E3F2FD 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--bg-gradient);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .feature-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding-left: 28px;
+            position: relative;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Coverage Section */
+        .coverage-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .compliance-card {
+            background: var(--bg-light);
+            padding: 28px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .compliance-card:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+            background: white;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .compliance-logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 16px;
+            background: var(--bg-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .compliance-card h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .compliance-card p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #F8FAFC 0%, #E3F2FD 100%);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .steps::before {
+            content: "";
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            z-index: 0;
+        }
+
+        .step {
+            background: white;
+            padding: 32px 24px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            font-family: 'Fraunces', serif;
+        }
+
+        .step h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .step p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .pricing-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .toggle-btn {
+            padding: 12px 32px;
+            border-radius: 8px;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid #E2E8F0;
+            border-radius: 20px;
+            padding: 40px 32px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #F8FAFC 0%, #E3F2FD 100%);
+            transform: scale(1.05);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            right: 32px;
+            background: var(--accent);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .pricing-card h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .pricing-card .audience {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .price {
+            font-family: 'Fraunces', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .price-period {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            padding-left: 32px;
+            position: relative;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .pricing-cta {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            background: var(--bg-gradient);
+            color: white;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pricing-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(13, 71, 161, 0.3);
+        }
+
+        .pricing-card:not(.featured) .pricing-cta {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #F8FAFC 0%, #E3F2FD 100%);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .stars {
+            color: #FFC107;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .author-info h4 {
+            font-size: 16px;
+            margin-bottom: 2px;
+            color: var(--text-dark);
+        }
+
+        .author-info p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: var(--bg-gradient);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            padding: 16px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            padding: 16px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            border: 2px solid white;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: #1A1A1A;
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-section p {
+            color: #A0AEC0;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #A0AEC0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #A0AEC0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content,
+            .features-grid,
+            .pricing-cards,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pain-points,
+            .compliance-grid,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .section-header h2 {
+                font-size: 32px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .steps::before {
+                display: none;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">CompliSync</div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#coverage">Coverage</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#" class="cta-btn">Start Free Trial</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Never Miss a <span class="highlight">Compliance Deadline</span> Again</h1>
+                    <p>All-in-one compliance tracking for CBDT, CBIC, MCA, Labor, RBI, SEBI & more. Save 70% of your time with intelligent automation.</p>
+                    <div class="hero-cta">
+                        <a href="#" class="btn-primary">Start Free Trial</a>
+                        <a href="#" class="btn-secondary">Watch Demo</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-label">Compliances Tracked</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">70%</div>
+                            <div class="stat-label">Time Saved</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">99.9%</div>
+                            <div class="stat-label">Accuracy</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="dashboard-mockup">
+                        <div class="mockup-header">
+                            <div class="mockup-dot"></div>
+                            <div class="mockup-dot"></div>
+                            <div class="mockup-dot"></div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-item">
+                                <div class="mockup-item-info">
+                                    <h4>GSTR-3B | ABC Pvt Ltd</h4>
+                                    <p>Due: 20th Feb 2026</p>
+                                </div>
+                                <span class="status-badge status-pending">Pending</span>
+                            </div>
+                            <div class="mockup-item">
+                                <div class="mockup-item-info">
+                                    <h4>TDS 24Q | XYZ Company</h4>
+                                    <p>Due: 31st Jan 2026</p>
+                                </div>
+                                <span class="status-badge status-overdue">Overdue</span>
+                            </div>
+                            <div class="mockup-item">
+                                <div class="mockup-item-info">
+                                    <h4>PF ECR | DEF Industries</h4>
+                                    <p>Due: 15th Feb 2026</p>
+                                </div>
+                                <span class="status-badge status-completed">Completed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">The Problem</span>
+                <h2>Why Compliance Tracking is a Nightmare</h2>
+                <p>Managing multiple clients across different regulatory bodies is overwhelming. One missed deadline can cost lakhs in penalties.</p>
+            </div>
+            <div class="pain-points fade-in">
+                <div class="pain-point">
+                    <div class="pain-icon">📊</div>
+                    <h3>Scattered Excel Sheets</h3>
+                    <p>Tracking compliances across multiple Google Sheets and Excel files is error-prone and time-consuming. No single source of truth.</p>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">🧠</div>
+                    <h3>Manual Reminder Hell</h3>
+                    <p>Setting calendar reminders for 50+ clients across 100+ compliances is impossible to manage. Things slip through the cracks.</p>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">⚠️</div>
+                    <h3>Missed Deadlines = Penalties</h3>
+                    <p>One forgotten due date leads to late fees, penalties, and angry clients. Your reputation is on the line every single day.</p>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">🔄</div>
+                    <h3>Event-Based Confusion</h3>
+                    <p>Director changes, share allotments, turnover thresholds - how do you track when these trigger new compliance requirements?</p>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">👥</div>
+                    <h3>Client Communication Gaps</h3>
+                    <p>Clients don't know what's pending, what's completed, or what documents you need. Constant back-and-forth emails.</p>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-icon">📈</div>
+                    <h3>No Visibility or Insights</h3>
+                    <p>You can't see which clients are most compliant, which compliances you file most, or how to optimize your workflow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Features</span>
+                <h2>Everything You Need in One Platform</h2>
+                <p>Intelligent compliance management designed by CAs, for CAs and companies.</p>
+            </div>
+            <div class="features-grid fade-in">
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🔔</div>
+                        <h3>Smart Reminders</h3>
+                    </div>
+                    <p>Automated email, in-app, and WhatsApp reminders sent 30, 15, 7, 3, and 1 day before due dates. Never miss another deadline.</p>
+                    <ul class="feature-list">
+                        <li>Multi-channel notifications</li>
+                        <li>Customizable reminder schedule</li>
+                        <li>Escalation for overdue items</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🔗</div>
+                        <h3>Tally & SAP Integration</h3>
+                    </div>
+                    <p>Automatically fetch turnover data from your accounting software to trigger event-based compliance requirements.</p>
+                    <ul class="feature-list">
+                        <li>Real-time data sync</li>
+                        <li>Turnover threshold alerts</li>
+                        <li>Manual entry option available</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">✅</div>
+                        <h3>Event-Based Detection</h3>
+                    </div>
+                    <p>Monthly checklists automatically detect when events trigger new compliances like director changes, share allotments, etc.</p>
+                    <ul class="feature-list">
+                        <li>Smart questionnaires</li>
+                        <li>Auto-compliance addition</li>
+                        <li>Conditional logic built-in</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">📅</div>
+                        <h3>Unified Calendar</h3>
+                    </div>
+                    <p>See all compliances for all clients in one place. Color-coded by status, filterable, and exportable to Google Calendar.</p>
+                    <ul class="feature-list">
+                        <li>Monthly, weekly, and list views</li>
+                        <li>Status-based color coding</li>
+                        <li>Export to PDF or iCal</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🔐</div>
+                        <h3>Client Portal</h3>
+                    </div>
+                    <p>Share a secure link with clients so they can view their compliance status, upload documents, and communicate with you.</p>
+                    <ul class="feature-list">
+                        <li>Real-time status updates</li>
+                        <li>Document upload capability</li>
+                        <li>Two-way messaging</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">📊</div>
+                        <h3>Analytics Dashboard</h3>
+                    </div>
+                    <p>Get insights into completion rates, most missed compliances, client performance, and more to optimize your practice.</p>
+                    <ul class="feature-list">
+                        <li>Client-wise performance metrics</li>
+                        <li>Compliance volume trends</li>
+                        <li>Revenue tracking (optional)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Section -->
+    <section class="coverage-section" id="coverage">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Comprehensive Coverage</span>
+                <h2>All Compliance Under One Umbrella</h2>
+                <p>Track compliances from every major regulatory authority in India. We've got you covered.</p>
+            </div>
+            <div class="compliance-grid fade-in">
+                <div class="compliance-card">
+                    <div class="compliance-logo">GST</div>
+                    <h4>CBIC (GST)</h4>
+                    <p>GSTR-1, 3B, 9, ITC reconciliation</p>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-logo">IT</div>
+                    <h4>CBDT (Income Tax)</h4>
+                    <p>TDS, ITR, Advance Tax, Audit</p>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-logo">MCA</div>
+                    <h4>MCA</h4>
+                    <p>AOC-4, MGT-7, DIR forms, Meetings</p>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-logo">PF</div>
+                    <h4>Labor - PF</h4>
+                    <p>ECR, Annual Returns, Inspections</p>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-logo">ESI</div>
+                    <h4>Labor - ESIC</h4>
+                    <p>Monthly Challans, Returns</p>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-logo">PT</div>
+                    <h4>Professional Tax</h4>
+                    <p>State-wise PT compliance</p>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-logo">RBI</div>
+                    <h4>RBI (FEMA)</h4>
+                    <p>FC-GPR, ECB, FDI reporting</p>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-logo">SEBI</div>
+                    <h4>SEBI</h4>
+                    <p>Listed company compliances</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">How It Works</span>
+                <h2>Get Started in 4 Simple Steps</h2>
+                <p>From signup to complete compliance tracking in under 15 minutes.</p>
+            </div>
+            <div class="steps fade-in">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Sign Up & Onboard</h3>
+                    <p>Create your account, add clients or company details, and complete the initial compliance questionnaire.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Connect or Enter Data</h3>
+                    <p>Link your Tally/SAP for automatic turnover tracking, or manually enter key financial data.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Review Calendar</h3>
+                    <p>See all applicable compliances auto-populated in your calendar with accurate due dates.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Track & Complete</h3>
+                    <p>Receive automated reminders, mark compliances as complete, and share status with clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Pricing</span>
+                <h2>Plans That Scale With You</h2>
+                <p>Choose the plan that fits your practice or company size.</p>
+            </div>
+            <div class="pricing-toggle">
+                <button class="toggle-btn active">For Practitioners</button>
+                <button class="toggle-btn">For Companies</button>
+            </div>
+            <div class="pricing-cards fade-in">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="audience">For Individual CAs</div>
+                    <div class="price">₹1,499</div>
+                    <div class="price-period">per month</div>
+                    <ul class="pricing-features">
+                        <li>Up to 10 clients</li>
+                        <li>All compliance modules</li>
+                        <li>Email & in-app reminders</li>
+                        <li>Client portal access</li>
+                        <li>Document storage (5GB)</li>
+                        <li>Email support</li>
+                    </ul>
+                    <button class="pricing-cta">Start Free Trial</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <h3>Professional</h3>
+                    <div class="audience">For CA Firms</div>
+                    <div class="price">₹4,999</div>
+                    <div class="price-period">per month</div>
+                    <ul class="pricing-features">
+                        <li>Up to 50 clients</li>
+                        <li>All compliance modules</li>
+                        <li>Tally/SAP integration</li>
+                        <li>Team collaboration (5 users)</li>
+                        <li>WhatsApp reminders</li>
+                        <li>Document storage (25GB)</li>
+                        <li>Priority support</li>
+                        <li>Custom reports</li>
+                    </ul>
+                    <button class="pricing-cta">Start Free Trial</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="audience">For Large Firms</div>
+                    <div class="price">Custom</div>
+                    <div class="price-period">Contact us</div>
+                    <ul class="pricing-features">
+                        <li>Unlimited clients</li>
+                        <li>Unlimited team members</li>
+                        <li>All integrations</li>
+                        <li>Dedicated account manager</li>
+                        <li>Custom compliance modules</li>
+                        <li>API access</li>
+                        <li>On-premise deployment option</li>
+                        <li>24/7 phone support</li>
+                    </ul>
+                    <button class="pricing-cta">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Testimonials</span>
+                <h2>Loved by CAs & Companies</h2>
+                <p>See what practitioners and companies are saying about CompliSync.</p>
+            </div>
+            <div class="testimonial-grid fade-in">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"CompliSync has transformed my practice. I used to spend 10 hours a week just managing Excel sheets. Now it's all automated. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div class="author-info">
+                            <h4>Rajesh Sharma</h4>
+                            <p>CA, Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"As a CFO, I love the client portal. I can see exactly what's pending and what's done. No more chasing our CA for updates. Game changer!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PK</div>
+                        <div class="author-info">
+                            <h4>Priya Kumar</h4>
+                            <p>CFO, Tech Startup</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The event-based compliance detection is brilliant. It caught a DIR-12 filing we almost missed after a director change. Saved us from penalties!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AM</div>
+                        <div class="author-info">
+                            <h4>Amit Mehta</h4>
+                            <p>Partner, CA Firm, Delhi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Never Miss a Deadline Again?</h2>
+            <p>Join hundreds of CAs and companies who trust CompliSync for compliance management.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-white">Start Your Free Trial</a>
+                <a href="#" class="btn-outline">Schedule a Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="color: white; margin-bottom: 20px;">CompliSync</div>
+                    <p>Your all-in-one compliance management platform. Track, remind, and manage all regulatory compliances in one place.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">𝕏</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">f</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Product</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Compliance Library</a></li>
+                        <li><a href="#">API Docs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CompliSync. All rights reserved. Made with ❤️ for the CA community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animation
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', fadeInOnScroll);
+        fadeInOnScroll(); // Initial check
+    </script>
+</body>
+</html>
